@@ -1,0 +1,116 @@
+\documentclass{beamer}
+
+\usetheme{Madrid} % Можно выбрать другую тему
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath, amssymb}
+
+\title{Алгоритмы деления и НОД}
+\author{Бабанов НД}
+\date{\today}
+
+\begin{document}
+
+\frame{\titlepage}
+
+% Слайд 1: Введение
+\begin{frame}{Введение}
+\begin{itemize}
+    \item Алгоритмы деления и вычисления НОД — фундаментальные понятия в арифметике и теории чисел.
+    \item Деление с остатком используется в алгоритмах шифрования, вычислительной математике и программировании.
+    \item Наибольший общий делитель (НОД) важен для упрощения дробей и решения задач, связанных с делимостью.
+\end{itemize}
+\end{frame}
+
+% Слайд 2: Деление с остатком
+\begin{frame}{Деление с остатком}
+Для целых чисел $a$ и $b \neq 0$ существует уникальная пара чисел $(q, r)$:
+\[
+a = b \cdot q + r, \quad 0 \le r < |b|
+\]
+
+\begin{block}{Пример}
+$17$ делим на $5$:  
+\[
+17 = 5 \cdot 3 + 2
+\]  
+Частное $q = 3$, остаток $r = 2$.
+\end{block}
+
+\begin{block}{Псевдокод}
+\begin{enumerate}
+    \item Взять $a$ и $b$.
+    \item $q = \lfloor a/b \rfloor$
+    \item $r = a - b \cdot q$
+    \item Вернуть $(q,r)$
+\end{enumerate}
+\end{block}
+\end{frame}
+
+% Слайд 3: Применение деления
+\begin{frame}{Применение деления с остатком}
+\begin{itemize}
+    \item Проверка делимости: $a$ делится на $b$, если $r = 0$
+    \item Вычисление НОД (алгоритм Евклида)
+    \item Шифры на основе деления (например, остатки по модулю)
+    \item Организация циклов и индексов в программировании
+\end{itemize}
+\end{frame}
+
+% Слайд 4: Алгоритм Евклида
+\begin{frame}{Алгоритм Евклида для НОД}
+Наибольший общий делитель (НОД) чисел $a$ и $b$ можно найти так:
+
+\[
+\gcd(a, b) = \gcd(b, a \bmod b)
+\]
+
+\begin{block}{Псевдокод}
+\begin{enumerate}
+    \item Взять $a$ и $b$.
+    \item Пока $b \neq 0$:
+    \begin{itemize}
+        \item $r = a \bmod b$
+        \item $a \gets b$, $b \gets r$
+    \end{itemize}
+    \item НОД = $a$
+\end{enumerate}
+\end{block}
+\end{frame}
+
+% Слайд 5: Пример вычисления НОД
+\begin{frame}{Пример вычисления НОД}
+Найти $\gcd(1071, 462)$:
+
+\begin{align*}
+1071 &= 462 \cdot 2 + 147 \\
+462 &= 147 \cdot 3 + 21 \\
+147 &= 21 \cdot 7 + 0
+\end{align*}
+
+Следовательно, \(\gcd(1071, 462) = 21\).
+\end{frame}
+
+% Слайд 6: Расширенные свойства НОД
+\begin{frame}{Свойства НОД}
+\begin{itemize}
+    \item $\gcd(a,b) = \gcd(b,a)$ (коммутативность)
+    \item $\gcd(a,0) = |a|$
+    \item $\gcd(a,b) = \gcd(a-b,b)$
+    \item Для любых чисел $a$ и $b$ существует $x, y \in \mathbb{Z}$:  
+    \[
+    \gcd(a,b) = ax + by \quad (\text{линейное выражение НОД})
+    \]
+\end{itemize}
+\end{frame}
+
+% Слайд 7: Заключение
+\begin{frame}{Заключение}
+\begin{itemize}
+    \item Алгоритмы деления и НОД — базовые инструменты в математике и программировании.
+    \item Деление с остатком и алгоритм Евклида позволяют эффективно решать задачи на делимость и упрощение дробей.
+    \item НОД используется также в криптографии, теории чисел и алгоритмике.
+\end{itemize}
+\end{frame}
+
+\end{document}
